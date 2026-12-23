@@ -1,0 +1,33 @@
+{
+  "name": "flightfare",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "description": "FlightFare, a flight search website for PC and phone",
+  "author": "Isuru Dilantha",
+  "scripts": {
+    "dev": "node scripts/build.mjs --serve",
+    "build": "node scripts/build.mjs",
+    "fares": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/fetch-fares.ts",
+    "test": "vitest run",
+    "types": "tsc --noEmit",
+    "one-file": "node scripts/build.mjs --one-file"
+  },
+  "dependencies": {
+    "@fontsource/gabarito": "^5.3.1",
+    "@fontsource/onest": "^5.3.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

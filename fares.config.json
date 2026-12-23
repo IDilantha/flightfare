@@ -1,0 +1,7 @@
+{
+  "homes": ["CMB"],
+  "months": 8,
+  "popular": ["MAA", "BLR", "COK", "BOM", "DEL", "MLE", "KTM", "SIN", "KUL", "BKK", "HKT", "DPS", "HAN", "HKG", "NRT", "ICN", "DXB", "DOH", "IST", "LHR", "CDG", "FRA", "MEL", "SYD"],
+  "multiCity": ["MAA", "MLE", "SIN", "KUL", "BKK", "HKT", "DPS", "HAN", "SGN", "HKG", "NRT", "ICN", "DXB", "IST"],
+  "multiCityMonths": 4
+}
