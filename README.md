@@ -2,7 +2,7 @@
 
 A flight search website for PC and phone. It finds the lowest fare for one-way, return and multi-city trips, then sends people to the airline's official site to book.
 
-Created by Isuru Dilantha. Version 1.0.1.
+Created by Isuru Dilantha. Version 1.0.2.
 
 It runs only on GitHub: GitHub Pages serves the site, and GitHub Actions fetches new prices every night. There is no server to rent.
 
@@ -16,7 +16,7 @@ GitHub Pages is free for **public** repositories, so anyone can read the code. Y
    ```bash
    git init -b main
    git add .
-   git commit -m "FlightFare 1.0.1"
+   git commit -m "FlightFare 1.0.2"
    git remote add origin https://github.com/YOUR-USERNAME/flightfare.git
    git push -u origin main
    ```
@@ -24,6 +24,8 @@ GitHub Pages is free for **public** repositories, so anyone can read the code. Y
    If the push is refused because of a "workflow" scope, your access token needs the **workflow** permission. GitHub Desktop signs in with it already.
 3. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 4. Open **Actions > FlightFare site > Run workflow**. The first run, from your push, may have failed because Pages was still off. That is normal.
+
+The workflow runs for a branch named `main` or `master`. If you use another name, change `branches` in `.github/workflows/site.yml`.
 
 The site is then at `https://YOUR-USERNAME.github.io/flightfare/`, with sample fares.
 

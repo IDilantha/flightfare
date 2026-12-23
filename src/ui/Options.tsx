@@ -5,7 +5,7 @@ import { today } from '../lib/dates.ts';
 import { Check, CityPicker, Field, Icon, Seg, useMode } from './bits.tsx';
 import { get, initial, load, money, RATES, rateOf, saveFile, set, THEMES, toast, useApp } from './state.ts';
 
-export const VERSION = '1.0.1';
+export const VERSION = '1.0.2';
 
 export function Options() {
   const s = useApp(), mode = useMode(), file = useRef<HTMLInputElement>(null);
