@@ -1,0 +1,67 @@
+name: FlightFare site
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: '17 20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find the project folder
+        id: find
+        run: |
+          file=$(git ls-files | grep -E '(^|/)scripts/fetch-fares\.ts$' | head -1)
+          if [ -z "$file" ]; then
+            echo "::error::The FlightFare 1.0.2 files are not in this repository. Upload them first."
+            exit 1
+          fi
+          echo "dir=$(dirname "$(dirname "$file")")" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+        working-directory: ${{ steps.find.outputs.dir }}
+      - uses: actions/cache/restore@v6
+        with:
+          path: ${{ steps.find.outputs.dir }}/data
+          key: fares-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: fares-
+      - name: Fetch prices
+        id: fares
+        run: npm run fares -- ${{ github.event_name == 'push' && '--if-old' || '' }}
+        working-directory: ${{ steps.find.outputs.dir }}
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          TRAVELPAYOUTS_MARKER: ${{ vars.TRAVELPAYOUTS_MARKER }}
+          USD_LKR: ${{ vars.USD_LKR }}
+      - uses: actions/cache/save@v6
+        if: steps.fares.outputs.fetched == 'true'
+        with:
+          path: ${{ steps.find.outputs.dir }}/data
+          key: fares-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: npm run build
+        working-directory: ${{ steps.find.outputs.dir }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ steps.find.outputs.dir }}/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
